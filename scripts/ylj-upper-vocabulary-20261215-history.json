@@ -1,0 +1,407 @@
+{
+  "oldToNew": {
+    "ylj:grade-7-1:u6:country": "ylj:grade-7-1:u7:country",
+    "ylj:grade-7-1:u4:peace": "ylj:grade-7-1:u8:peace",
+    "ylj:grade-7-1:u7:ahead": "ylj:grade-7-1:u8:ahead",
+    "ylj:grade-7-1:u7:carry": "ylj:grade-7-1:u8:carry",
+    "ylj:grade-7-1:u7:suitcase": "ylj:grade-7-1:u8:suitcase",
+    "ylj:grade-7-1:u7:block": "ylj:grade-7-1:u8:block",
+    "ylj:grade-7-1:u7:traveller": "ylj:grade-7-1:u8:traveller",
+    "ylj:grade-7-1:u7:wherever": "ylj:grade-7-1:u8:wherever",
+    "ylj:grade-7-1:u4:something": "ylj:grade-7-1:u8:something",
+    "ylj:grade-7-1:u4:language": "ylj:grade-8-1:u2:language",
+    "ylj:grade-8-1:u4:mistake": "ylj:grade-8-1:u3:mistake",
+    "ylj:grade-7-1:u3:board": "ylj:grade-8-1:u4:board",
+    "ylj:grade-7-1:u7:beginning": "ylj:grade-8-1:u5:beginning",
+    "ylj:grade-7-1:u7:protect": "ylj:grade-8-1:u5:protect",
+    "ylj:grade-8-1:u2:moreover": "ylj:grade-8-1:u6:moreover",
+    "ylj:grade-8-1:u2:plenty": "ylj:grade-8-1:u7:plenty",
+    "ylj:grade-8-1:u4:onto": "ylj:grade-8-1:u7:onto",
+    "ylj:grade-8-1:u1:encourage": "ylj:grade-8-1:u7:encourage",
+    "ylj:grade-8-1:u3:nearby": "ylj:grade-8-1:u8:nearby"
+  },
+  "retired": [
+    {
+      "oldId": "ylj:grade-7-1:u2:endless",
+      "word": "endless",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u2:questionnaire",
+      "word": "questionnaire",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u4:quiet",
+      "word": "quiet",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u4:through",
+      "word": "through",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u5:carton",
+      "word": "carton",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u5:tablet",
+      "word": "tablet",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:suitable",
+      "word": "suitable",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:suit",
+      "word": "suit",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:casual",
+      "word": "casual",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:loose",
+      "word": "loose",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:close-fitting",
+      "word": "close-fitting",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:feel",
+      "word": "feel",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:material",
+      "word": "material",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u6:leather",
+      "word": "leather",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u7:player",
+      "word": "player",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u7:as@363",
+      "word": "as",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u7:hope",
+      "word": "hope",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u8:haggis",
+      "word": "haggis",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u8:respect",
+      "word": "respect",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u8:decorate",
+      "word": "decorate",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-7-1:u8:beforehand",
+      "word": "beforehand",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u1:schoolwork",
+      "word": "schoolwork",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u1:energetic",
+      "word": "energetic",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u1:gone",
+      "word": "gone",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u2:hands-on",
+      "word": "hands-on",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u3:feed",
+      "word": "feed",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u3:besides",
+      "word": "besides",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u4:instead",
+      "word": "instead",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u4:thread",
+      "word": "thread",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u4:roll",
+      "word": "roll",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u6:pleasant",
+      "word": "pleasant",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u7:around",
+      "word": "around",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u7:topic",
+      "word": "topic",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u7:create",
+      "word": "create",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u7:balanced",
+      "word": "balanced",
+      "classification": "不列入新版，保留旧记录"
+    },
+    {
+      "oldId": "ylj:grade-8-1:u8:firmly",
+      "word": "firmly",
+      "classification": "不列入新版，保留旧记录"
+    }
+  ],
+  "diff": [
+    {
+      "k": "7074",
+      "oldId": "ylj:grade-7-1:u2:plan",
+      "newId": "ylj:grade-7-1:u2:plan",
+      "word": "plan",
+      "oldAudio": "ylj/grade-7-1/unit-2/plan",
+      "newAudio": "ylj/grade-7-1/unit-2/plan"
+    },
+    {
+      "k": "7090",
+      "oldId": "ylj:grade-7-1:u2:hope",
+      "newId": "ylj:grade-7-1:u2:hope",
+      "word": "hope",
+      "oldAudio": "ylj/grade-7-1/unit-2/hope",
+      "newAudio": "ylj/grade-7-1/unit-2/hope"
+    },
+    {
+      "k": "7316",
+      "oldId": "ylj:grade-7-1:u7:another",
+      "newId": "ylj:grade-7-1:u7:another",
+      "word": "another",
+      "oldAudio": "ylj/grade-7-1/unit-7/another",
+      "newAudio": "ylj/grade-7-1/unit-7/another-ylj-v20261215"
+    },
+    {
+      "k": "7286",
+      "oldId": "ylj:grade-7-1:u6:country",
+      "newId": "ylj:grade-7-1:u7:country",
+      "word": "country",
+      "oldAudio": "ylj/grade-7-1/unit-6/country",
+      "newAudio": "ylj/grade-7-1/unit-6/country"
+    },
+    {
+      "k": "7174",
+      "oldId": "ylj:grade-7-1:u4:peace",
+      "newId": "ylj:grade-7-1:u8:peace",
+      "word": "peace",
+      "oldAudio": "ylj/grade-7-1/unit-4/peace",
+      "newAudio": "kp/grade-7-2/unit-12/peace"
+    },
+    {
+      "k": "7368",
+      "oldId": "ylj:grade-7-1:u7:ahead",
+      "newId": "ylj:grade-7-1:u8:ahead",
+      "word": "ahead",
+      "oldAudio": "ylj/grade-7-1/unit-7/ahead",
+      "newAudio": "ylj/grade-7-1/unit-7/ahead"
+    },
+    {
+      "k": "7369",
+      "oldId": "ylj:grade-7-1:u7:carry",
+      "newId": "ylj:grade-7-1:u8:carry",
+      "word": "carry",
+      "oldAudio": "ylj/grade-7-1/unit-7/carry",
+      "newAudio": "ylj/grade-7-1/unit-7/carry"
+    },
+    {
+      "k": "7370",
+      "oldId": "ylj:grade-7-1:u7:suitcase",
+      "newId": "ylj:grade-7-1:u8:suitcase",
+      "word": "suitcase",
+      "oldAudio": "ylj/grade-7-1/unit-7/suitcase",
+      "newAudio": "ylj/grade-7-1/unit-7/suitcase"
+    },
+    {
+      "k": "7371",
+      "oldId": "ylj:grade-7-1:u7:block",
+      "newId": "ylj:grade-7-1:u8:block",
+      "word": "block",
+      "oldAudio": "ylj/grade-7-1/unit-7/block",
+      "newAudio": "ylj/grade-7-1/unit-7/block"
+    },
+    {
+      "k": "7372",
+      "oldId": "ylj:grade-7-1:u7:traveller",
+      "newId": "ylj:grade-7-1:u8:traveller",
+      "word": "traveller",
+      "oldAudio": "ylj/grade-7-1/unit-7/traveller",
+      "newAudio": "ylj/grade-7-1/unit-7/traveller"
+    },
+    {
+      "k": "7373",
+      "oldId": "ylj:grade-7-1:u7:wherever",
+      "newId": "ylj:grade-7-1:u8:wherever",
+      "word": "wherever",
+      "oldAudio": "ylj/grade-7-1/unit-7/wherever",
+      "newAudio": "ylj/grade-7-1/unit-7/wherever"
+    },
+    {
+      "k": "7190",
+      "oldId": "ylj:grade-7-1:u4:something",
+      "newId": "ylj:grade-7-1:u8:something",
+      "word": "something",
+      "oldAudio": "ylj/grade-7-1/unit-4/something",
+      "newAudio": "ylj/grade-7-1/unit-4/something"
+    },
+    {
+      "k": "7154",
+      "oldId": "ylj:grade-7-1:u4:language",
+      "newId": "ylj:grade-8-1:u2:language",
+      "word": "language",
+      "oldAudio": "ylj/grade-7-1/unit-4/language",
+      "newAudio": "ylj/grade-7-1/unit-4/language"
+    },
+    {
+      "k": "8168",
+      "oldId": "ylj:grade-8-1:u3:text",
+      "newId": "ylj:grade-8-1:u3:text",
+      "word": "text",
+      "oldAudio": "ylj/grade-8-1/unit-3/text",
+      "newAudio": "ylj/grade-8-1/unit-3/text-ylj-v20261215"
+    },
+    {
+      "k": "8178",
+      "oldId": "ylj:grade-8-1:u3:repeat",
+      "newId": "ylj:grade-8-1:u3:repeat",
+      "word": "repeat",
+      "oldAudio": "ylj/grade-8-1/unit-3/repeat",
+      "newAudio": "ylj/grade-8-1/unit-3/repeat-ylj-v20261215"
+    },
+    {
+      "k": "8193",
+      "oldId": "ylj:grade-8-1:u4:mistake",
+      "newId": "ylj:grade-8-1:u3:mistake",
+      "word": "mistake",
+      "oldAudio": "ylj/grade-8-1/unit-4/mistake",
+      "newAudio": "ylj/grade-8-1/unit-4/mistake"
+    },
+    {
+      "k": "7112",
+      "oldId": "ylj:grade-7-1:u3:board",
+      "newId": "ylj:grade-8-1:u4:board",
+      "word": "board",
+      "oldAudio": "ylj/grade-7-1/unit-3/board",
+      "newAudio": "ylj/grade-8-1/unit-4/board-ylj-v20261215"
+    },
+    {
+      "k": "7364",
+      "oldId": "ylj:grade-7-1:u7:beginning",
+      "newId": "ylj:grade-8-1:u5:beginning",
+      "word": "beginning",
+      "oldAudio": "ylj/grade-7-1/unit-7/beginning",
+      "newAudio": "ylj/grade-7-1/unit-7/beginning"
+    },
+    {
+      "k": "7320",
+      "oldId": "ylj:grade-7-1:u7:protect",
+      "newId": "ylj:grade-8-1:u5:protect",
+      "word": "protect",
+      "oldAudio": "ylj/grade-7-1/unit-7/protect",
+      "newAudio": "ylj/grade-7-1/unit-7/protect"
+    },
+    {
+      "k": "8299",
+      "oldId": "ylj:grade-8-1:u6:lazy",
+      "newId": "ylj:grade-8-1:u6:lazy",
+      "word": "lazy",
+      "oldAudio": "ylj/grade-8-1/unit-6/lazy",
+      "newAudio": "ylj/grade-8-1/unit-6/lazy-ylj-v20261215"
+    },
+    {
+      "k": "8114",
+      "oldId": "ylj:grade-8-1:u2:moreover",
+      "newId": "ylj:grade-8-1:u6:moreover",
+      "word": "moreover",
+      "oldAudio": "ylj/grade-8-1/unit-2/moreover",
+      "newAudio": "ylj/grade-8-1/unit-2/moreover"
+    },
+    {
+      "k": "8077",
+      "oldId": "ylj:grade-8-1:u2:plenty",
+      "newId": "ylj:grade-8-1:u7:plenty",
+      "word": "plenty",
+      "oldAudio": "ylj/grade-8-1/unit-2/plenty",
+      "newAudio": "ylj/grade-8-1/unit-2/plenty"
+    },
+    {
+      "k": "8235",
+      "oldId": "ylj:grade-8-1:u4:onto",
+      "newId": "ylj:grade-8-1:u7:onto",
+      "word": "onto",
+      "oldAudio": "ylj/grade-8-1/unit-4/onto",
+      "newAudio": "ylj/grade-8-1/unit-4/onto"
+    },
+    {
+      "k": "8032",
+      "oldId": "ylj:grade-8-1:u1:encourage",
+      "newId": "ylj:grade-8-1:u7:encourage",
+      "word": "encourage",
+      "oldAudio": "ylj/grade-8-1/unit-1/encourage",
+      "newAudio": "ylj/grade-8-1/unit-1/encourage"
+    },
+    {
+      "k": "8176",
+      "oldId": "ylj:grade-8-1:u3:nearby",
+      "newId": "ylj:grade-8-1:u8:nearby",
+      "word": "nearby",
+      "oldAudio": "ylj/grade-8-1/unit-3/nearby",
+      "newAudio": "ylj/grade-8-1/unit-3/nearby"
+    }
+  ]
+}

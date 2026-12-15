@@ -1,4 +1,5 @@
 import { computed, ref, shallowRef } from 'vue'
+import { buildWordbankProgressIndex } from '@/core/wordbankProgressHistory'
 import {
   mergeProgress,
   readLocalProgressSnapshot,
@@ -408,9 +409,24 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   const recognitionState = ref<RecognitionState>('idle')
   const spellingInput = ref('')
   const savedWeakWordIds = ref<string[]>(loadSavedWordIds(SAVED_WEAK_WORD_IDS_KEY))
-  const savedWeakWordSources = ref<Record<string, WeakWordSource>>(loadWeakWordSources())
+  const rawWeakWordSources = ref<Record<string, WeakWordSource>>(loadWeakWordSources())
   const masteredWordIds = ref<string[]>(loadSavedWordIds(MASTERED_WORD_IDS_KEY))
-  const masteredWordIdSet = computed(() => new Set(masteredWordIds.value))
+  const progressIndex = computed(() => buildWordbankProgressIndex(loadedWords.value, getWordbankManifest()))
+  const activeProgressId = (id: string) => progressIndex.value.canonical(id)
+  const progressIdSet = (ids: string[]) => new Set(ids
+    .filter(id => !progressIndex.value.isRetired(id))
+    .map(activeProgressId))
+  const masteredWordIdSet = computed(() => progressIdSet(masteredWordIds.value))
+  const savedWeakWordIdSet = computed(() => progressIdSet(savedWeakWordIds.value))
+  const savedWeakWordSources = computed(() => {
+    const raw = rawWeakWordSources.value
+    const result: Record<string, WeakWordSource> = {}
+    for (const [id, source] of Object.entries(raw)) {
+      const activeId = activeProgressId(id)
+      result[activeId] = raw[activeId] ?? source
+    }
+    return result
+  })
   const selectedWeakWordIds = ref<string[]>([])
   const weakbookSelectionInitialized = ref(false)
   const selectedWordDetailId = ref('')
@@ -440,7 +456,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   const temporaryDefaultUnitId = ref<string | null>(null)
   const dictationReviewEligibleWordIds = ref<string[]>(unfinishedDictation
     ? unfinishedDictation.plan.words
-        .filter(word => savedWeakWordIds.value.includes(word.id))
+        .filter(word => savedWeakWordIdSet.value.has(activeProgressId(word.id)))
         .map(word => word.id)
     : [])
   const submittedDictationWordKeys = new Set<string>()
@@ -484,7 +500,8 @@ export function createPracticeSession(initialWords: WordEntry[]) {
     courseSetupStage.value,
     courseSetupGrade.value,
     courseSetupPublisherId.value,
-    masteredWordIdSet.value
+    masteredWordIdSet.value,
+    progressIndex.value.unitFor
   ))
   const courseSetupUnitOptions = computed(() => buildCourseSetupUnitOptions(
     getWordbankManifest(),
@@ -492,7 +509,8 @@ export function createPracticeSession(initialWords: WordEntry[]) {
     courseSetupGrade.value,
     courseSetupPublisherId.value,
     courseSetupBookId.value,
-    masteredWordIdSet.value
+    masteredWordIdSet.value,
+    progressIndex.value.unitFor
   ))
   const courseSetupActivePublisherId = computed(() => {
     const explicit = courseSetupPublisherId.value
@@ -576,7 +594,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   const checkupSummary = computed(() => summarizeCheckup(checkupAnswers.value))
   const weakWords = computed(() => getWeakWords(activeWords.value, checkupSummary.value.weakWordIds))
   const savedWeakWords = computed(() => {
-    return savedWeakWordIds.value
+    return [...savedWeakWordIdSet.value]
       .map(id => wordLookup.value.get(id))
       .filter((word): word is WordEntry => {
         return word !== undefined && word.unitId === selectedUnitId.value && !masteredWordIdSet.value.has(word.id)
@@ -586,7 +604,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
     return selectedWeakWordIds.value
       .map(id => wordLookup.value.get(id))
       .filter((word): word is WordEntry => {
-        return word !== undefined && savedWeakWordIds.value.includes(word.id)
+        return word !== undefined && savedWeakWordIdSet.value.has(activeProgressId(word.id))
       })
   })
   const selectedWeakWordCount = computed(() => selectedWeakWords.value.length)
@@ -1001,20 +1019,20 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   }
 
   function recordWeakWord(wordId: string, source: WeakWordSource) {
-    if (masteredWordIds.value.includes(wordId)) {
-      const nextMasteredIds = masteredWordIds.value.filter(id => id !== wordId)
+    if (masteredWordIdSet.value.has(activeProgressId(wordId))) {
+      const nextMasteredIds = masteredWordIds.value.filter(id => activeProgressId(id) !== activeProgressId(wordId))
       masteredWordIds.value = nextMasteredIds
       saveWordIds(MASTERED_WORD_IDS_KEY, nextMasteredIds)
     }
-    if (savedWeakWordSources.value[wordId] !== source) {
-      savedWeakWordSources.value = { ...savedWeakWordSources.value, [wordId]: source }
+    if (rawWeakWordSources.value[wordId] !== source) {
+      rawWeakWordSources.value = { ...rawWeakWordSources.value, [wordId]: source }
       try {
-        uni.setStorageSync(SAVED_WEAK_WORD_SOURCES_KEY, savedWeakWordSources.value)
+        uni.setStorageSync(SAVED_WEAK_WORD_SOURCES_KEY, rawWeakWordSources.value)
       } catch {
         // Storage can be unavailable in restricted preview contexts.
       }
     }
-    if (savedWeakWordIds.value.includes(wordId)) return
+    if (savedWeakWordIdSet.value.has(activeProgressId(wordId))) return
 
     const nextIds = [wordId, ...savedWeakWordIds.value]
     savedWeakWordIds.value = nextIds
@@ -1024,15 +1042,15 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   function removeWeakWords(wordIds: string[]) {
     if (wordIds.length === 0) return
 
-    const removeSet = new Set(wordIds)
-    const nextIds = savedWeakWordIds.value.filter(id => !removeSet.has(id))
+    const removeSet = new Set(wordIds.map(activeProgressId))
+    const nextIds = savedWeakWordIds.value.filter(id => !removeSet.has(activeProgressId(id)))
     savedWeakWordIds.value = nextIds
-    selectedWeakWordIds.value = selectedWeakWordIds.value.filter(id => !removeSet.has(id))
-    savedWeakWordSources.value = Object.fromEntries(
-      Object.entries(savedWeakWordSources.value).filter(([id]) => !removeSet.has(id))
+    selectedWeakWordIds.value = selectedWeakWordIds.value.filter(id => !removeSet.has(activeProgressId(id)))
+    rawWeakWordSources.value = Object.fromEntries(
+      Object.entries(rawWeakWordSources.value).filter(([id]) => !removeSet.has(activeProgressId(id)))
     )
     try {
-      uni.setStorageSync(SAVED_WEAK_WORD_SOURCES_KEY, savedWeakWordSources.value)
+      uni.setStorageSync(SAVED_WEAK_WORD_SOURCES_KEY, rawWeakWordSources.value)
     } catch {
       // Storage can be unavailable in restricted preview contexts.
     }
@@ -1042,7 +1060,8 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   function recordMasteredWords(wordIds: string[]) {
     if (wordIds.length === 0) return
 
-    recordMasteryEvents(wordIds.filter(id => !masteredWordIdSet.value.has(id)))
+    recordMasteryEvents([...new Set(wordIds.map(activeProgressId))]
+      .filter(id => !masteredWordIdSet.value.has(id) && !progressIndex.value.isRetired(id)))
     const nextIds = Array.from(new Set([...masteredWordIds.value, ...wordIds]))
     masteredWordIds.value = nextIds
     saveWordIds(MASTERED_WORD_IDS_KEY, nextIds, wordIds)
@@ -1218,7 +1237,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   function markUnitWordKnown(wordId: string) {
     triggerHapticFeedback('light')
     if (masteredWordIdSet.value.has(wordId)) {
-      const nextIds = masteredWordIds.value.filter(id => id !== wordId)
+      const nextIds = masteredWordIds.value.filter(id => activeProgressId(id) !== activeProgressId(wordId))
       masteredWordIds.value = nextIds
       saveWordIds(MASTERED_WORD_IDS_KEY, nextIds)
 
@@ -1228,7 +1247,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
       return
     }
 
-    if (savedWeakWordIds.value.includes(wordId)) {
+    if (savedWeakWordIdSet.value.has(activeProgressId(wordId))) {
       submitWeakWordReviewScores([wordId])
     }
     recordMasteredWords([wordId])
@@ -1417,7 +1436,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
     showDictationAnswer.value = false
     dictationResultConfirmed.value = false
     dictationReviewEligibleWordIds.value = plan.words
-      .filter(word => savedWeakWordIds.value.includes(word.id))
+      .filter(word => savedWeakWordIdSet.value.has(activeProgressId(word.id)))
       .map(word => word.id)
     submittedDictationWordKeys.clear()
     learningPowerSettlementSessionId = ''
@@ -1624,7 +1643,7 @@ export function createPracticeSession(initialWords: WordEntry[]) {
   function confirmDictationResult() {
     if (!dictationPlan.value || dictationResultConfirmed.value) return
 
-    const beforeMasteredIds = new Set(masteredWordIds.value)
+    const beforeMasteredIds = new Set(masteredWordIdSet.value)
     const beforeUnitMastered = unitWords.value.filter(word => beforeMasteredIds.has(word.id)).length
     const forgottenWordIds = new Set(dictationRecords.value
       .filter(record => record.forgotten)
@@ -1632,13 +1651,13 @@ export function createPracticeSession(initialWords: WordEntry[]) {
     const masteredIds = dictationPlan.value.words
       .filter(word => !forgottenWordIds.has(word.id))
       .map(word => word.id)
-    const newlyMasteredCount = masteredIds.filter(id => !beforeMasteredIds.has(id)).length
+    const newlyMasteredCount = masteredIds.filter(id => !beforeMasteredIds.has(activeProgressId(id))).length
 
     recordMasteredWords(masteredIds)
     todayDictationWordCount.value = recordTodayDictationWords(dictationPlan.value.words.length)
     dictationResultConfirmed.value = true
 
-    const afterMasteredIds = new Set(masteredWordIds.value)
+    const afterMasteredIds = new Set(masteredWordIdSet.value)
     const afterUnitMastered = unitWords.value.filter(word => afterMasteredIds.has(word.id)).length
     const total = unitWordCount.value
     const allCorrect = forgottenWordIds.size === 0

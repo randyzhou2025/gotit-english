@@ -17,7 +17,8 @@ export type CompactWordRecord = [
   etymology?: string,
   cognates?: string,
   antonyms?: string,
-  audioCdnKey?: string
+  audioCdnKey?: string,
+  stableWordId?: string
 ]
 
 export type CompactUnitWordRef = CompactWordRecord | string
@@ -45,11 +46,18 @@ export interface CompactPublisherBlock {
   }>
 }
 
+export interface WordbankProgressHistory {
+  aliases?: Record<string, string>
+  retired?: string[]
+  placements?: Record<string, string>
+}
+
 export interface WordbankManifest {
   version: string
   publishers: Array<{
     publisher: CompactPublisherBlock['publisher']
     sourceWorkbook: string
+    progressHistory?: WordbankProgressHistory
     books: Array<{
       id: string
       name: string
@@ -147,7 +155,8 @@ export function expandPublisherBlock(block: CompactPublisherBlock): WordEntry[] 
         etymology,
         cognates,
         antonyms,
-        audioCdnKey
+        audioCdnKey,
+        stableWordId
       ] = record
         if (isPhraseEntry(word) && !(block.publisher.id === 'wy' && book.id === 'required-1' && word === 'ought to')) continue
 
@@ -160,7 +169,9 @@ export function expandPublisherBlock(block: CompactPublisherBlock): WordEntry[] 
         seenSlugs.add(slug)
 
         entries.push({
-          id: `${unitId}:${idKey}`,
+          id: typeof stableWordId === 'string' && stableWordId.startsWith(`${block.publisher.id}:`)
+            ? stableWordId
+            : `${unitId}:${idKey}`,
           publisherId: block.publisher.id,
           publisherName: block.publisher.name,
           bookId: book.id,

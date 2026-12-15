@@ -80,10 +80,11 @@ export function buildCourseSetupPublisherOptions(
   return Array.from(map.entries()).map(([id, name]) => ({ id, name }))
 }
 
-function countMasteredWithPrefix(masteredSet: Set<string>, prefix: string): number {
+function countMasteredWithPrefix(masteredSet: Set<string>, prefix: string, unitFor?: (id: string) => string | undefined): number {
   let count = 0
   for (const wordId of masteredSet) {
-    if (wordId.startsWith(prefix)) count += 1
+    const unitId = unitFor?.(wordId)
+    if ((unitId ? unitId + ':' : wordId).startsWith(prefix)) count += 1
   }
   return count
 }
@@ -98,7 +99,8 @@ export function buildCourseSetupBookOptions(
   stage: SchoolStage,
   grade: string,
   publisherId: string,
-  masteredSet: Set<string>
+  masteredSet: Set<string>,
+  unitFor?: (id: string) => string | undefined
 ): Array<{ id: string, name: string, masteryPercent: number | null }> {
   const bookMap = new Map<string, { id: string, name: string, order: number, wordCount: number }>()
 
@@ -120,7 +122,7 @@ export function buildCourseSetupBookOptions(
       name: book.name,
       masteryPercent: computeMasteryPercent(
         book.wordCount,
-        countMasteredWithPrefix(masteredSet, `${publisherId}:${book.id}:`)
+        countMasteredWithPrefix(masteredSet, `${publisherId}:${book.id}:`, unitFor)
       )
     }))
 }
@@ -131,7 +133,8 @@ export function buildCourseSetupUnitOptions(
   grade: string,
   publisherId: string,
   bookId: string,
-  masteredSet: Set<string>
+  masteredSet: Set<string>,
+  unitFor?: (id: string) => string | undefined
 ): Array<{ id: string, name: string, count: number, masteryPercent: number | null }> {
   return listManifestBooks(manifest, stage, grade)
     .filter(book => book.publisherId === publisherId && book.bookId === bookId)
@@ -143,7 +146,7 @@ export function buildCourseSetupUnitOptions(
       count: unit.count,
       masteryPercent: computeMasteryPercent(
         unit.count,
-        countMasteredWithPrefix(masteredSet, `${unit.id}:`)
+        countMasteredWithPrefix(masteredSet, `${unit.id}:`, unitFor)
       )
     }))
 }

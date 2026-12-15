@@ -1,4 +1,6 @@
 import crypto from 'node:crypto'
+import { buildWordbankProgressHistory, compactStableWordIds } from './wordbank-progress-manifest.mjs'
+import { applyYljUpperVocabularyRelease } from './ylj-upper-vocabulary-release.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -734,9 +736,11 @@ function buildYljPublisher() {
     ...book,
     order: bookIds.length + index + 1
   })))
+  const progressHistory = applyYljUpperVocabularyRelease(books)
 
   return {
     publisher: { id: 'ylj', name: '译林版' },
+    ...(progressHistory ? { progressHistory } : {}),
     sourceWorkbook: path.basename(yljSourceFile),
     books
   }
@@ -847,9 +851,11 @@ function buildManifestVersion(publisherBlocks, builtAt = new Date()) {
 }
 
 function buildManifestPublisher(block) {
+  const progressHistory = buildWordbankProgressHistory(block)
   return {
     publisher: block.publisher,
     sourceWorkbook: block.sourceWorkbook,
+    ...(progressHistory ? { progressHistory } : {}),
     books: block.books.map(book => ({
       id: book.id,
       name: book.name,
@@ -878,6 +884,7 @@ const publishers = [
 
 const manifestPath = path.join(root, 'src', 'data', 'wordbank.manifest.json')
 const cdnDir = path.join(root, 'generated', 'wordbank')
+for (const block of publishers) compactStableWordIds(block)
 const builtAt = new Date()
 const manifest = {
   version: buildManifestVersion(publishers, builtAt),
